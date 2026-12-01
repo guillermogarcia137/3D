@@ -1,25 +1,49 @@
-# GGP 3D
+# 3D
 
-Catálogo público de impresiones 3D. Las ventas, pagos y envíos se realizan en Wallapop mediante enlace manual; no hay pasarela propia ni sincronización automática.
+Catálogo público de piezas, modelos y creaciones impresas en 3D. Nombre comercial pendiente de decidir.
 
-## Funciones
-- Catálogo responsive con foto, nombre, categoría, estado y precio opcional.
-- Búsqueda, filtros, ordenación y 8 paletas más modo Sistema.
-- Ficha individual enlazable con vídeo opcional y enlace Wallapop.
-- Administración por correo y contraseña: alta, edición, borrador/publicación y eliminación.
-- Modelo STL, OBJ o GLB privado: visor Three.js con rotación y zoom, solo para administradores.
-- Sin productos ficticios ni claves privadas en GitHub.
+[**Abrir web**](https://guillermogarcia137.github.io/3d/) · [Administración](https://guillermogarcia137.github.io/3d/#/admin) · [Documentación en Notion](https://app.notion.com/p/42995e370a79803687d9d0e181940990)
 
-## Puesta en marcha
-1. Crear un proyecto Supabase independiente (comprobar límites gratuitos). No usar ni modificar GGP BD.
-2. Ejecutar una sola vez `supabase/schema.sql` en SQL Editor de ese proyecto.
-3. En Authentication > Users, crear una cuenta administradora con contraseña propia, confirmarla y desactivar el registro público si no se necesita. Ejecutar la sentencia comentada al final del SQL sustituyendo el UUID por el usuario real. Volver a iniciar sesión tras cambiar los permisos.
-4. Editar `config.js` con URL de proyecto y clave publicable (o anon). Nunca usar service_role/secret ni guardar contraseñas en el repo.
-5. GitHub > Settings > Pages > Deploy from a branch > main > / (root). Abrir la URL que confirme GitHub Pages. También puede probarse con `python -m http.server 8000` y http://localhost:8000. No abrir index.html mediante file://.
-6. Acceder a Administración, añadir foto JPG/PNG/WebP (hasta 15 MB), vídeo MP4/WebM y modelo STL/OBJ/GLB autocontenido (hasta 50 MB cada uno, sujeto a cuota/ajustes de Storage). Marcar Publicar cuando proceda.
+## Catálogo
 
-## Seguridad
-Los buckets web3d-media y web3d-models son privados. RLS permite a visitantes leer fichas publicadas y firmar únicamente medios asociados a ellas. Los modelos y sus rutas viven en una tabla y bucket separados, accesibles solo con la autorización web3d_admin en app_metadata, no user_metadata. La URL firmada del modelo expira en 120 s; el administrador puede guardar el archivo o compartir deliberadamente una URL mientras siga vigente. Una foto/vídeo firmado previamente puede seguir siendo accesible hasta su expiración (10 min). No guardar diseños privados en GitHub. Los permisos JWT cambian al refrescar la sesión; revocar sesiones ante incidentes. Las operaciones de Storage y PostgreSQL no son una transacción conjunta: revisar archivos huérfanos si ocurre un fallo parcial.
+- Fotografías reales, ficha de producto, descripción, precio opcional y características.
+- Búsqueda, categorías, ordenación y favoritos locales sin registro.
+- Vídeo de impresión opcional y enlace manual a Wallapop, donde se gestionan ventas, pagos y envíos.
+- 50 paletas + modo Sistema, incluidas 42 paletas procedentes de PanelVerse, con galería, búsqueda y filtros. Se mantiene la composición de 3D.
+- Diseño responsive y favicon provisional.
 
-## Estado y pruebas
-Primera versión de código estático modular con dependencias CDN versionadas. El esquema no se ha aplicado a un proyecto real; no se ha probado autenticación, RLS o visor en navegador. Verificar: crear borrador y comprobar que un visitante no lo ve; publicar y abrir ficha sin sesión; confirmar que anónimo y usuario normal no pueden leer product_models ni firmar archivos de modelos; probar vídeo, alta/edición/borrado y vista móvil. Las acciones de GitHub comprueban sintaxis JS, no sustituyen esas pruebas. Comprobar la licencia comercial de modelos de terceros antes de vender impresiones. 
+## Administración
+
+Acceso desde el pie de página. Dos cuentas autorizadas mediante Supabase Auth y app_metadata.web3d_admin.
+
+| Sección | Funciones |
+| --- | --- |
+| Productos | Alta, edición, borrador, publicación y eliminación |
+| Archivos | Foto JPG/PNG/WebP; vídeo MP4/WebM; modelo privado STL/OBJ/GLB |
+| Visor | Rotación y zoom de modelos 3D exclusivos para administradores |
+| Desplegables | Añadir categorías, materiales, colores y estados compartidos |
+| Comentarios | Buzón privado, lectura, eliminación y respuesta manual por correo |
+
+## Arquitectura
+
+HTML/CSS/JavaScript modular, Three.js y Supabase. Código fuente en este repositorio; copia estática en el repositorio de la web principal, carpeta `3d/`. GitHub Pages y el 404 global normalizan las rutas /3D y /3d a /3d/, conservando parámetros y fragmentos.
+
+PostgreSQL y Storage en el proyecto independiente GGP-3D. Las políticas RLS restringen modelos, borradores y comentarios. Los archivos originales nunca se publican en GitHub. Las fotos y vídeos de fichas publicadas se sirven mediante enlaces firmados; su acceso puede persistir hasta que caduquen. El cliente solo contiene una clave publicable, no secretos. Los favoritos se guardan por navegador y no se sincronizan entre dispositivos.
+
+## Instalación independiente
+
+1. Crear un proyecto Supabase independiente y confirmar cuotas y coste.
+2. Aplicar en orden `supabase/schema.sql`, `supabase/categories.sql`, `supabase/feedback.sql`, `supabase/product_options.sql`.
+3. Crear y confirmar las cuentas administradoras, asignar el permiso indicado en schema.sql y volver a iniciar sesión.
+4. Configurar URL y clave publicable en config.js. Nunca usar claves secretas o service_role.
+5. Servir los archivos desde un servidor HTTP estático o GitHub Pages. Para desarrollo local: `python -m http.server 8000`.
+6. Ejecutar `npm test` para comprobar sintaxis y realizar pruebas en navegador.
+
+## Estado
+
+- Proyecto de Supabase activo, migraciones aplicadas, dos administradores confirmados.
+- Catálogo y archivos de la aplicación publicados en main de la web principal.
+- Permisos de lectura anónima de medios publicados verificados en SQL. La foto de prueba existe en Storage; se ha corregido su carga en el frontend con reintento y mensajes de error.
+- Sintaxis JS comprobada en la revisión de temas. Pendiente comprobar despliegue HTTP, carga real de fotografía, formulario de comentarios, visor, acceso de administrador y móvil en navegador.
+- No hay notificaciones automáticas por correo, sincronización de favoritos ni integración automática de ventas. Pendiente reforzar antispam, protección de contraseñas filtradas y copias de seguridad.
+- Los vídeos/modelos tienen límite inicial de 50 MB y fotos 15 MB, sujetos a la cuota de Storage. Revisar la licencia comercial de modelos de terceros antes de vender.
