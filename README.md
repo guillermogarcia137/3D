@@ -26,6 +26,14 @@ Acceso desde el pie de página. Dos cuentas autorizadas mediante Supabase Auth y
 | Desplegables | Añadir categorías, materiales, colores y estados compartidos |
 | Comentarios | Buzón privado, lectura, eliminación y respuesta manual por correo |
 
+## Migración progresiva a React (rama de pruebas)
+
+- Respaldo exacto de la versión anterior: [backup/vanilla-20261201](https://github.com/guillermogarcia137/3D/tree/backup/vanilla-20261201).
+- Catálogo, filtros, favoritos, fotografías y ficha pública en React + TypeScript. El panel de administración, visor privado, comentarios, temas y navegación conservan su implementación anterior de momento.
+- Vite compila el sitio estático con rutas relativas. Supabase, sus datos y sus políticas no cambian.
+- Desarrollo: `npm install`, `npm run dev`. Verificación: `npm test`. Compilación: `npm run build`. Vista previa: `npm run preview`.
+- No publicar en la web principal hasta superar compilación y comprobaciones funcionales. El sitio actual permanece disponible.
+
 ## Tecnologías utilizadas
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
@@ -54,7 +62,7 @@ Acceso desde el pie de página. Dos cuentas autorizadas mediante Supabase Auth y
 | [GitHub Actions](https://github.com/features/actions) + Node.js 22 / npm | Comprobación automática de sintaxis JavaScript. |
 | [Notion](https://app.notion.com/p/42995e370a79803687d9d0e181940990) | Documentación y seguimiento del proyecto. |
 
-Wallapop se utiliza mediante enlaces externos a anuncios, no mediante una API. No se utiliza React, TypeScript ni un servidor Node.js en producción.
+Wallapop se utiliza mediante enlaces externos a anuncios, no mediante una API. La rama de pruebas incorpora React, TypeScript y Vite; no requiere servidor Node.js en producción. La web pública continúa en Vanilla JS hasta verificar la migración.
 
 ## Arquitectura
 
