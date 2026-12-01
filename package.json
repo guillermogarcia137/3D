@@ -1,0 +1,9 @@
+{
+  "name": "ggp-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --check app.js && node --check config.js"
+  }
+}
