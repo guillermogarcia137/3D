@@ -26,6 +26,36 @@ Acceso desde el pie de página. Dos cuentas autorizadas mediante Supabase Auth y
 | Desplegables | Añadir categorías, materiales, colores y estados compartidos |
 | Comentarios | Buzón privado, lectura, eliminación y respuesta manual por correo |
 
+## Tecnologías utilizadas
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Three.js](https://img.shields.io/badge/Three.js-r170-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=black)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=github&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
+| Tecnología | Función |
+| --- | --- |
+| [HTML5](https://developer.mozilla.org/es/docs/Web/HTML) | Estructura semántica, formularios, imágenes y reproducción de vídeo. |
+| [CSS3](https://developer.mozilla.org/es/docs/Web/CSS) | Diseño responsive, Grid, Flexbox, variables CSS y temas. |
+| [JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript) | Lógica del catálogo, filtros, navegación por hash, panel y favoritos. Módulos ES sin framework. |
+| [Three.js](https://threejs.org/) 0.170.0 | Visor interactivo WebGL, OrbitControls y cargadores STL, OBJ y GLB. |
+| [Supabase JS](https://github.com/supabase/supabase-js) 2.49.4 | Cliente para autenticación, consultas y almacenamiento. |
+| [PostgreSQL](https://www.postgresql.org/) | Base de datos relacional y políticas RLS. |
+| [Supabase Auth](https://supabase.com/auth) | Inicio de sesión y permisos de administración. |
+| [Supabase Storage](https://supabase.com/storage) | Fotografías, vídeos y modelos privados mediante URLs firmadas. |
+| LocalStorage | Temas y favoritos persistentes por navegador. |
+| [Google Fonts](https://fonts.google.com/specimen/Space+Grotesk) | Tipografía Space Grotesk. |
+| [jsDelivr](https://www.jsdelivr.com/) | CDN de las bibliotecas JavaScript versionadas. |
+| [GitHub Pages](https://pages.github.com/) | Alojamiento estático de la web. |
+| [GitHub Actions](https://github.com/features/actions) + Node.js 22 / npm | Comprobación automática de sintaxis JavaScript. |
+| [Notion](https://app.notion.com/p/42995e370a79803687d9d0e181940990) | Documentación y seguimiento del proyecto. |
+
+Wallapop se utiliza mediante enlaces externos a anuncios, no mediante una API. No se utiliza React, TypeScript ni un servidor Node.js en producción.
+
 ## Arquitectura
 
 HTML/CSS/JavaScript modular, Three.js y Supabase. Código fuente en este repositorio; copia estática en el repositorio de la web principal, carpeta `3d/`. GitHub Pages y el 404 global normalizan las rutas /3D y /3d a /3d/, conservando parámetros y fragmentos.
