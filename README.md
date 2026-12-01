@@ -10,6 +10,7 @@ Catálogo público de piezas, modelos y creaciones impresas en 3D. Nombre comerc
 - Búsqueda, categorías, ordenación y favoritos locales sin registro.
 - Vídeo de impresión opcional y enlace manual a Wallapop, donde se gestionan ventas, pagos y envíos.
 - 50 paletas + modo Sistema, incluidas 42 paletas procedentes de PanelVerse, con el desplegable sencillo original. Solo se importan colores, no la interfaz de PanelVerse.
+- Tipografía Space Grotesk (Google Fonts) y tema inicial Tokyo Night.
 - Diseño responsive y favicon del pájaro carpintero aportado por el usuario (PNG transparente de 48 × 48).
 
 ## Administración
