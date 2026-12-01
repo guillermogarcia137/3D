@@ -9,8 +9,8 @@ Catálogo público de piezas, modelos y creaciones impresas en 3D. Nombre comerc
 - Fotografías reales, ficha de producto, descripción, precio opcional y características.
 - Búsqueda, categorías, ordenación y favoritos locales sin registro.
 - Vídeo de impresión opcional y enlace manual a Wallapop, donde se gestionan ventas, pagos y envíos.
-- 50 paletas + modo Sistema, incluidas 42 paletas procedentes de PanelVerse, con galería, búsqueda y filtros. Se mantiene la composición de 3D.
-- Diseño responsive y favicon provisional.
+- 50 paletas + modo Sistema, incluidas 42 paletas procedentes de PanelVerse, con el desplegable sencillo original. Solo se importan colores, no la interfaz de PanelVerse.
+- Diseño responsive y favicon del pájaro carpintero aportado por el usuario (PNG transparente de 48 × 48).
 
 ## Administración
 
@@ -44,6 +44,6 @@ PostgreSQL y Storage en el proyecto independiente GGP-3D. Las políticas RLS res
 - Proyecto de Supabase activo, migraciones aplicadas, dos administradores confirmados.
 - Catálogo y archivos de la aplicación publicados en main de la web principal.
 - Permisos de lectura anónima de medios publicados verificados en SQL. La foto de prueba existe en Storage; se ha corregido su carga en el frontend con reintento y mensajes de error.
-- Sintaxis JS comprobada en la revisión de temas. Pendiente comprobar despliegue HTTP, carga real de fotografía, formulario de comentarios, visor, acceso de administrador y móvil en navegador.
+- Sintaxis JS comprobada; pruebas simuladas de selección, persistencia y modo Sistema superadas. El selector funciona independientemente de la conexión a Supabase. Pendiente comprobar despliegue HTTP, carga real de fotografía, formulario de comentarios, visor, acceso de administrador y móvil en navegador.
 - No hay notificaciones automáticas por correo, sincronización de favoritos ni integración automática de ventas. Pendiente reforzar antispam, protección de contraseñas filtradas y copias de seguridad.
 - Los vídeos/modelos tienen límite inicial de 50 MB y fotos 15 MB, sujetos a la cuota de Storage. Revisar la licencia comercial de modelos de terceros antes de vender.
