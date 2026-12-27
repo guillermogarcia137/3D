@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --check app.js && node --check config.js"
+    "test": "node --check app.js && node --check config.js && node --check redirecciones.js && node --check precio/precio.js && node --check precio/matriz.js && node --check precio/pdf.js && node --test precio/precio.test.js"
   }
 }

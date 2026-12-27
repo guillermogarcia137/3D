@@ -14,6 +14,15 @@ Catálogo público de piezas, modelos y creaciones impresas en 3D. Nombre comerc
 - Diseño responsive para móvil, tableta y escritorio: navegación compacta, catálogo de dos columnas en móvil, fichas y formularios de una columna, controles táctiles de 44 px.
 - Favicon del pájaro carpintero aportado por el usuario (PNG transparente de 48 × 48).
 
+## Calculadora de presupuestos
+
+[**Abrir calculadora**](https://guillermogarcia137.github.io/3d/precio/). Se accede desde «Calcular presupuesto», arriba a la derecha del catálogo.
+
+- `precio/index.html` y `precio/precio.css`: estructura y aspecto, adaptados a móvil, tableta y ordenador, en claro y oscuro.
+- `precio/calculo.js`: fórmulas, con pruebas en `precio/precio.test.js`. `precio/precio.js`: pantalla y datos. `precio/matriz.js`: cifras e iconos de puntos, propios. `precio/pdf.js`: documento para el cliente.
+- Los presupuestos se guardan solo en el navegador (LocalStorage). La copia de seguridad en JSON permite pasarlos a otro dispositivo.
+- `redirecciones.js`: lo carga el 404 de la web y lleva `/presupuesto`, `/3d/PRESUPUESTOS`, `/precios` y erratas frecuentes a `/3d/precio/`. Para añadir otra palabra, inclúyela en `NOMBRES`.
+
 ## Administración
 
 Acceso desde el pie de página. Dos cuentas autorizadas mediante Supabase Auth y app_metadata.web3d_admin.
